@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+
+.DS_Store
+
+.agent_id
+.demo_agent_id
+
+data/*.db
+data/*.sqlite3
+data/*.sqlite
+
+.env
+*.log

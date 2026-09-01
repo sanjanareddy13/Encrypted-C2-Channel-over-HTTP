@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Create Agent - C2 Demo{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Create New Agent</h2>
+    <p style="margin-bottom: 1rem; color: #aaa;">Generate a Python agent script that will connect to this server.</p>
+    
+    <div style="display: grid; gap: 1rem; max-width: 600px;">
+        <div>
+            <label>Server URL</label>
+            <input type="text" id="server-url" value="http://127.0.0.1:8080">
+        </div>
+        <div>
+            <label>Beacon Interval (seconds)</label>
+            <input type="number" id="interval" value="10" min="5" max="300">
+        </div>
+        <button onclick="generateAgent()">Generate Agent Code</button>
+    </div>
+</div>
+
+<div class="card" id="result-card" style="display: none;">
+    <h2>Generated Agent Code</h2>
+    <p style="margin-bottom: 1rem;">Save this code as <code>agent.py</code> and run it on the target machine:</p>
+    <pre id="agent-code" style="max-height: 500px; overflow: auto;"></pre>
+    <button onclick="downloadAgent()" style="margin-top: 1rem;">Download agent.py</button>
+</div>
+
+<div class="card">
+    <h2>Instructions</h2>
+    <ol style="line-height: 2; margin-left: 1.5rem;">
+        <li>Click "Generate Agent Code" above</li>
+        <li>Save the generated code as <code>agent.py</code></li>
+        <li>Run the agent: <code>python agent.py</code></li>
+        <li>The agent will connect to this server</li>
+        <li>Go to <a href="/agents" style="color: #e94560;">Agents</a> to see it</li>
+        <li>Go to <a href="/commands" style="color: #e94560;">Commands</a> to control it</li>
+    </ol>
+</div>
+
+<script>
+let generatedCode = '';
+
+async function generateAgent() {
+    const serverUrl = document.getElementById('server-url').value;
+    const interval = document.getElementById('interval').value;
+    
+    try {
+        const res = await fetch('/api/agent/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ server_url: serverUrl, interval: parseInt(interval) })
+        });
+        const data = await res.json();
+        
+        generatedCode = data.code;
+        document.getElementById('agent-code').textContent = generatedCode;
+        document.getElementById('result-card').style.display = 'block';
+    } catch (e) {
+        alert('Error: ' + e.message);
+    }
+}
+
+function downloadAgent() {
+    if (!generatedCode) return;
+    const blob = new Blob([generatedCode], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'agent.py';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+</script>
+{% endblock %}

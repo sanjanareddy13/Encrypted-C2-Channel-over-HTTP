@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Encrypted C2  Demo{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Encrypted C2 Channel over HTTP</h2>
+    <p>This dashboard monitors encrypted communication between the C2 server and connected agents.</p>
+    <br>
+    <ul style="margin: 1rem 0 0 1.5rem; line-height: 2;">
+        <li><a href="/agents" style="color: #e94560;">View Active Agents</a> - See all connected clients</li>
+        <li><a href="/commands" style="color: #e94560;">Execute Commands</a> - Send commands to agents</li>
+        <li><a href="/create-agent" style="color: #e94560;">Create New Agent</a> - Generate agent code</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Workflow</h2>
+    <p style="line-height: 1.8;">
+        1. <strong>Create an Agent</strong> - Generate Python code for the client<br>
+        2. <strong>Run the Agent</strong> - The agent connects to this server<br>
+        3. <strong>Send Commands</strong> - Execute commands on connected agents<br>
+        4. <strong>View Results</strong> - See the output from each command
+    </p>
+</div>
+
+<div class="card">
+    <h2>Server Status</h2>
+    <p>Server is running on <code>http://0.0.0.0:8080</code></p>
+</div>
+{% endblock %}
